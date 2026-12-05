@@ -1,0 +1,5 @@
+stack: spring-boot-postgres
+commands:
+  # The app is H2-only (no Postgres driver, H2-dialect migrations), so no pg-dev-up.
+  # settings.xml keeps the Maven repository in the checkout, nothing under $HOME.
+  verify: mvn -B -s settings.xml verify
