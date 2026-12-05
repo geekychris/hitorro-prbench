@@ -516,6 +516,15 @@
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- The golden REST file was recorded in America/Los_Angeles and timestamps
+                         map through the JVM zone; pin it so tests do not depend on the host TZ. -->
+                    <argLine>-Duser.timezone=America/Los_Angeles</argLine>
+                </configuration>
+            </plugin>
         </plugins>
     </build>
     <distributionManagement>
